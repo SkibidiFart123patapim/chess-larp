@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You vs Magnus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>You <span>!!</span> Magnus</h1>
+    <div class="tools">
+      <button id="muteBtn" type="button">Sound: on</button>
+      <button id="flipBtn" type="button">Flip board</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="play">
+      <div class="player" id="topPlayer"></div>
+      <div class="boardRow">
+        <div class="evalBar" id="evalBar" title="Who is winning"><div id="evalFill"></div><span id="evalText">0.0</span></div>
+        <div class="boardWrap">
+          <div id="board" aria-label="Chessboard"></div>
+          <div id="fx"></div>
+          <div id="promo" hidden></div>
+        </div>
+      </div>
+      <div class="player" id="bottomPlayer"></div>
+    </section>
+
+    <aside>
+      <div class="card" id="statusCard">
+        <p id="status" role="status">Your move.</p>
+        <p class="sub" id="ratingNote">Magnus adapts after every move you make.</p>
+      </div>
+
+      <div class="card" id="review" hidden>
+        <h2>Game review</h2>
+        <div class="stats" id="stats"></div>
+        <svg id="graph" viewBox="0 0 300 80" preserveAspectRatio="none" aria-label="Advantage graph"></svg>
+        <p id="reviewNote"></p>
+        <div class="nav">
+          <button data-go="start" type="button" aria-label="First move">⏮</button>
+          <button data-go="prev" type="button" aria-label="Previous move">◀</button>
+          <button data-go="next" type="button" aria-label="Next move">▶</button>
+          <button data-go="end" type="button" aria-label="Last move">⏭</button>
+          <button data-go="brilliant" type="button">Next !!</button>
+        </div>
+      </div>
+
+      <div class="card moves"><ol id="moves"></ol></div>
+
+      <div class="actions">
+        <button id="newWhite" type="button" class="primary">New game as White</button>
+        <button id="newBlack" type="button">New game as Black</button>
+        <button id="resignBtn" type="button">Resign</button>
+        <button id="reviewBtn" type="button" hidden>Review game</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="popup" hidden>
+    <div class="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+      <button id="popClose" type="button" aria-label="Close">✕</button>
+      <h2 id="popTitle"></h2>
+      <p id="popHow"></p>
+      <div class="talk"><img id="popFace" alt=""><p id="popBubble"></p></div>
+      <div id="popBoxes"></div>
+      <button id="popReview" type="button">★ Game Review</button>
+      <div class="popRow"><button id="popNew" type="button">New Bot</button><button id="popRematch" type="button">Rematch</button></div>
+    </div>
+  </div>
+
+  <footer>Unofficial fan project. Not affiliated with Magnus Carlsen or Chess.com. Pieces by Cburnett and Rfc1394 (CC BY-SA 3.0), modified by shaack. Rules by chess.js (BSD-2-Clause).</footer>
+  <script src="script.js"></script>
+</body>
+</html>
